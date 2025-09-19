@@ -1,0 +1,59 @@
+body {
+  background-color: #00020f;
+}
+
+.btn {
+  margin-top: 50px;
+  height: 100px;
+  aspect-ratio: 2/1;
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+  overflow: hidden; /* ensures border stays outside */
+}
+
+@property --deg {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* rotating gradient border */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* full button size */
+  padding: 3px; /* border thickness */
+  border-radius: inherit;
+  background: conic-gradient(from var(--deg) at center, #00c3ff, #4d0199, #6300c6, #00c3ff);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude; /* cuts out the inside */
+  animation: autoRotate 3s linear infinite;
+  z-index: -1;
+}
+
+/* solid inner face */
+.btn span {
+  position: relative;
+  background: #01062e; /* solid inner face */
+  border-radius: inherit;
+  padding: 0.6em 1.2em;
+  z-index: 2;
+}
+
+@keyframes autoRotate {
+  to {
+    --deg: 360deg;
+  }
+}
